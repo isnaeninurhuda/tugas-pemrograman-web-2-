@@ -12,7 +12,7 @@
 
     <a class="btn btn-primary my-3 py-2" href="{{ route('sepatu.create') }}">Tambah Data Sepatu</a>
 
-    <table class="table  table-bordered border-dark table-hover">
+    <table class="table  table-bordered border table-hover">
         <thead>
             <tr>
                 <th>No</th>
@@ -41,7 +41,7 @@
                             @method('delete')
 
                             <button type="submit" class="btn btn-danger btn-sm"
-                            onclick="return confirm('Yakin ingin menghapus data ini?')">Delete</button>
+                                onclick="return confirm('Yakin ingin menghapus data ini?')">Delete</button>
                         </form>
                     </td>
                 </tr>

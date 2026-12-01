@@ -9,6 +9,7 @@
             {{ session('success') }}
         </div>
     @endif
+    <a class="btn btn-primary my-3 py-2" href="{{ route('toko.create') }}">Tambah Data Toko</a>
 
     <table class="table table-bordered border table-hover">
         <thead>

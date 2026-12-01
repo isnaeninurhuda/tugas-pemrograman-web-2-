@@ -23,7 +23,9 @@ class Tokocontroller extends Controller
      */
     public function create()
     {
-        //
+        return view('toko.create', [
+            'title' => 'Tambah Data Toko',
+        ]);
     }
 
     /**
@@ -31,7 +33,25 @@ class Tokocontroller extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nama'    => 'required|string|max:255',
+            'kota'    => 'required|string|max:255',
+            'alamat'  => 'required|string',
+            'telepon' => 'required|string|max:20',
+            'email'   => 'required|email|max:255',
+        ], [
+            'nama.required'    => 'Nama toko wajib diisi.',
+            'kota.required'    => 'Kota wajib diisi.',
+            'alamat.required'  => 'Alamat wajib diisi.',
+            'telepon.required' => 'Telepon wajib diisi.',
+            'telepon.max'      => 'Telepon maksimal 20 karakter.',
+            'email.required'   => 'Email wajib diisi.',
+            'email.email'      => 'Format email tidak valid.',
+        ]);
+
+        Toko::create($validated);
+
+        return to_route('toko.index')->with('success', 'Toko berhasil ditambahkan.');
     }
 
     /**

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TokoController;
 use App\Http\Controllers\SepatuController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,8 +13,7 @@ Route::get('/sepatu/{sepatu}/edit', [SepatuController::class, 'edit'])->name('se
 Route::put('/sepatu/{sepatu}/edit', [SepatuController::class, 'update'])->name('sepatu.update');
 Route::delete('/sepatu/{sepatu}/edit', [SepatuController::class, 'destroy'])->name('sepatu.destroy');
 
+Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
 Route::get('/', function () {
     return to_route('sepatu.index');
-
 });
-    

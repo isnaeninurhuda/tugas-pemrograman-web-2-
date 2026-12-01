@@ -10,7 +10,19 @@
 </head>
 
 <body>
-    
+
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">sepatu </span>
+            <div class="navbar-nav">
+                <a class="nav-link {{ request()->routeIs('sepatu.*') ? 'active' : '' }}"
+                    href="{{ route('sepatu.index') }}">Sepatu</a>
+                <a class="nav-link {{ request()->routeIs('toko.*') ? 'active' : '' }}"
+                    href="{{ route('toko.index') }}">Toko</a>
+            </div>
+        </div>
+    </nav>
+
     {{-- page title --}}
 
     <div class="bg-primary py-5 text-center text-white">

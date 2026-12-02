@@ -102,8 +102,10 @@ class Tokocontroller extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Toko $toko)
     {
-        //
+        $toko->delete();
+
+        return to_route('toko.index')->with('success', 'Toko berhasil dihapus.');
     }
 }

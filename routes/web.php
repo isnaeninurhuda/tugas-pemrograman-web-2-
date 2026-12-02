@@ -20,6 +20,7 @@ Route::post('/toko', [TokoController::class, 'store'])->name('toko.store');
 
 Route::get('/toko/{toko}/edit', [TokoController::class, 'edit'])->name('toko.edit');
 Route::put('/toko/{toko}', [TokoController::class, 'update'])->name('toko.update');
+Route::delete('/toko/{toko}', [TokoController::class, 'destroy'])->name('toko.destroy');
 Route::get('/', function () {
     return to_route('sepatu.index');
 });

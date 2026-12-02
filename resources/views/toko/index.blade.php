@@ -34,8 +34,15 @@
                     <td>{{ $toko->telepon }}</td>
                     <td>{{ $toko->email }}</td>
                     <td>{{ $toko->karyawans_count }}</td>
-                    <td>
+                    <td class="text-nowrap">
                         <a class="btn btn-warning btn-sm" href="{{ route('toko.edit', $toko) }}">edit</a>
+                        <form method="POST" action="{{ route('toko.destroy', $toko) }}" class="d-inline">
+                            @csrf
+                            @method('delete')
+
+                            <button type="submit" class="btn btn-danger btn-sm d-inline"
+                                onclick="return confirm('Yakin ingin menghapus toko ini? Semua karyawan di toko ini juga akan terhapus.')">Delete</button>
+                        </form>
                     </td>
                 </tr>
             @endforeach

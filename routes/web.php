@@ -17,6 +17,9 @@ Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
 
 Route::get('/toko/create', [TokoController::class, 'create'])->name('toko.create');
 Route::post('/toko', [TokoController::class, 'store'])->name('toko.store');
+
+Route::get('/toko/{toko}/edit', [TokoController::class, 'edit'])->name('toko.edit');
+Route::put('/toko/{toko}', [TokoController::class, 'update'])->name('toko.update');
 Route::get('/', function () {
     return to_route('sepatu.index');
 });

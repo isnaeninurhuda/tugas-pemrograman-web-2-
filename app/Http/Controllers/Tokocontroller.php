@@ -65,17 +65,38 @@ class Tokocontroller extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Toko $toko)
     {
-        //
+        return view('toko.edit', [
+            'title' => 'Edit Data Toko',
+            'toko'  => $toko,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Toko $toko)
     {
-        //
+        $validated = $request->validate([
+            'nama'    => 'required|string|max:255',
+            'kota'    => 'required|string|max:255',
+            'alamat'  => 'required|string',
+            'telepon' => 'required|string|max:20',
+            'email'   => 'required|email|max:255',
+        ], [
+            'nama.required'    => 'Nama toko wajib diisi.',
+            'kota.required'    => 'Kota wajib diisi.',
+            'alamat.required'  => 'Alamat wajib diisi.',
+            'telepon.required' => 'Telepon wajib diisi.',
+            'telepon.max'      => 'Telepon maksimal 20 karakter.',
+            'email.required'   => 'Email wajib diisi.',
+            'email.email'      => 'Format email tidak valid.',
+        ]);
+
+        $toko->update($validated);
+
+        return to_route('toko.index')->with('success', 'Toko berhasil diubah.');
     }
 
     /**

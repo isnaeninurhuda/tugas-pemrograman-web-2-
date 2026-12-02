@@ -21,6 +21,7 @@
                 <th>Telepon</th>
                 <th>Email</th>
                 <th>Jumlah Karyawan</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -33,6 +34,9 @@
                     <td>{{ $toko->telepon }}</td>
                     <td>{{ $toko->email }}</td>
                     <td>{{ $toko->karyawans_count }}</td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" href="{{ route('toko.edit', $toko) }}">edit</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

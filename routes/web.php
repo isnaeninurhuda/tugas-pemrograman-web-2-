@@ -35,6 +35,7 @@ Route::post('/karyawan', [KaryawanController::class, 'store'])->name('karyawan.s
 
 Route::get('/karyawan/{karyawan}/edit', [KaryawanController::class, 'edit'])->name('karyawan.edit');
 Route::put('/karyawan/{karyawan}', [KaryawanController::class, 'update'])->name('karyawan.update');
+Route::delete('/karyawan/{karyawan}', [KaryawanController::class, 'destroy'])->name('karyawan.destroy');
 Route::get('/', function () {
     return to_route('sepatu.index');
 });

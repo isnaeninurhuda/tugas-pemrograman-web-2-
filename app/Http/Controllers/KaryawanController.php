@@ -126,8 +126,10 @@ class KaryawanController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Karyawan $karyawan)
     {
-        //
+         $karyawan->delete();
+
+    return to_route('karyawan.index')->with('success', 'Karyawan berhasil dihapus.');
     }
 }

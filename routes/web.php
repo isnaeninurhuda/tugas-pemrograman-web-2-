@@ -32,6 +32,9 @@ Route::get('/karyawan', [KaryawanController::class, 'index'])->name('karyawan.in
 Route::get('/karyawan', [KaryawanController::class, 'index'])->name('karyawan.index');
 Route::get('/karyawan/create', [KaryawanController::class, 'create'])->name('karyawan.create');
 Route::post('/karyawan', [KaryawanController::class, 'store'])->name('karyawan.store');
+
+Route::get('/karyawan/{karyawan}/edit', [KaryawanController::class, 'edit'])->name('karyawan.edit');
+Route::put('/karyawan/{karyawan}', [KaryawanController::class, 'update'])->name('karyawan.update');
 Route::get('/', function () {
     return to_route('sepatu.index');
 });

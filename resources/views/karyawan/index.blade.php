@@ -23,6 +23,7 @@
                 <th>Gaji</th>
                 <th>Tanggal Masuk</th>
                 <th>Toko</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -36,6 +37,9 @@
                     <td>Rp.{{ number_format($karyawan->gaji, 0, ',', '.') }}</td>
                     <td>{{ $karyawan->tanggal_masuk }}</td>
                     <td>{{ $karyawan->toko->nama }}</td>
+                    <td>
+                        <a class="btn btn-warning btn-sm" href="{{ route('karyawan.edit', $karyawan) }}">edit</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

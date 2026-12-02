@@ -42,6 +42,8 @@
                             <div class="d-flex gap-1">
                                 <a class="btn btn-warning btn-sm" href="{{ route('karyawan.edit', $karyawan) }}">edit</a>
 
+                                <a class="btn btn-info btn-sm" href="{{ route('karyawan.show', $karyawan) }}">show</a>
+
                                 <form method="POST" action="{{ route('karyawan.destroy', $karyawan) }}">
                                     @csrf
                                     @method('delete')

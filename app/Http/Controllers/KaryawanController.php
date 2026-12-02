@@ -70,9 +70,12 @@ class KaryawanController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Karyawan $karyawan)
     {
-        //
+        return view('karyawan.show', [
+            'title'    => 'Detail Karyawan',
+            'karyawan' => $karyawan->load('toko'),
+        ]);
     }
 
     /**
@@ -128,8 +131,8 @@ class KaryawanController extends Controller
      */
     public function destroy(Karyawan $karyawan)
     {
-         $karyawan->delete();
+        $karyawan->delete();
 
-    return to_route('karyawan.index')->with('success', 'Karyawan berhasil dihapus.');
+        return to_route('karyawan.index')->with('success', 'Karyawan berhasil dihapus.');
     }
 }

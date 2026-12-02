@@ -1,0 +1,41 @@
+<x-app>
+
+    <x-slot:title>
+        {{ $title }}
+    </x-slot:title>
+
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <table class="table table-bordered border table-hover">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIP</th>
+                <th>Jabatan</th>
+                <th>Telepon</th>
+                <th>Gaji</th>
+                <th>Tanggal Masuk</th>
+                <th>Toko</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($karyawans as $karyawan)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $karyawan->nama }}</td>
+                    <td>{{ $karyawan->nip }}</td>
+                    <td>{{ $karyawan->jabatan }}</td>
+                    <td>{{ $karyawan->telepon }}</td>
+                    <td>Rp.{{ number_format($karyawan->gaji, 0, ',', '.') }}</td>
+                    <td>{{ $karyawan->tanggal_masuk }}</td>
+                    <td>{{ $karyawan->toko->nama }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</x-app>

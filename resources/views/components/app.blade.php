@@ -15,6 +15,8 @@
         <div class="container">
             <span class="navbar-brand">sepatu </span>
             <div class="navbar-nav">
+                <a class="nav-link {{ request()->routeIs('karyawan.*') ? 'active' : '' }}"
+                    href="{{ route('karyawan.index') }}">Karyawan</a>
                 <a class="nav-link {{ request()->routeIs('sepatu.*') ? 'active' : '' }}"
                     href="{{ route('sepatu.index') }}">Sepatu</a>
                 <a class="nav-link {{ request()->routeIs('toko.*') ? 'active' : '' }}"

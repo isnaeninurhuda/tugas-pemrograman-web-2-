@@ -10,6 +10,8 @@
         </div>
     @endif
 
+    <a class="btn btn-primary my-3 py-2" href="{{ route('karyawan.create') }}">Tambah Data Karyawan</a>
+
     <table class="table table-bordered border table-hover">
         <thead>
             <tr>

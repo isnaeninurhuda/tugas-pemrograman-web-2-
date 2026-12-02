@@ -57,9 +57,12 @@ class Tokocontroller extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Toko $toko)
     {
-        //
+        return view('toko.show', [
+            'title' => 'Detail Toko',
+            'toko'  => $toko->load('karyawans'),
+        ]);
     }
 
     /**

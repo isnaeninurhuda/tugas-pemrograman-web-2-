@@ -40,6 +40,8 @@
                             @csrf
                             @method('delete')
 
+                            <a class="btn btn-info btn-sm" href="{{ route('toko.show', $toko) }}">show</a>
+
                             <button type="submit" class="btn btn-danger btn-sm d-inline"
                                 onclick="return confirm('Yakin ingin menghapus toko ini? Semua karyawan di toko ini juga akan terhapus.')">Delete</button>
                         </form>

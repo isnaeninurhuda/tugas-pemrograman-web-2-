@@ -12,7 +12,7 @@
 
     <a class="btn btn-primary my-3 py-2" href="{{ route('sepatu.create') }}">Tambah Data Sepatu</a>
 
-    <table class="table  table-bordered border table-hover">
+    <table  id="example" class="table table-bordered border table-hover">
         <thead>
             <tr>
                 <th>No</th>
@@ -22,6 +22,7 @@
                 <th>Warna</th>
                 <th>Harga_beli</th>
                 <th>Aksi</th>
+            </tr>
         </thead>
         <tbody>
             @foreach ($sepatus as $sepatu)
@@ -48,4 +49,19 @@
             @endforeach
         </tbody>
     </table>
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#tabel-data').DataTable({
+                    language: {
+                        url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/id.json'
+                    },
+                    columnDefs: [{
+                        orderable: false,
+                        targets: -1
+                    }]
+                });
+            });
+        </script>
+    @endpush
 </x-app>

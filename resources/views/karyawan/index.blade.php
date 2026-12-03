@@ -13,7 +13,7 @@
     <a class="btn btn-primary my-3 py-2" href="{{ route('karyawan.create') }}">Tambah Data Karyawan</a>
 
     <div class="table-responsive">
-        <table class="table table-bordered border table-hover">
+        <table id="example" class="table table-bordered border table-hover align-middle">
             <thead>
                 <tr>
                     <th>No</th>
@@ -40,7 +40,8 @@
                         <td>{{ $karyawan->toko->nama }}</td>
                         <td class="text-nowrap">
                             <div class="d-flex gap-1">
-                                <a class="btn btn-warning btn-sm" href="{{ route('karyawan.edit', $karyawan) }}">edit</a>
+                                <a class="btn btn-warning btn-sm"
+                                    href="{{ route('karyawan.edit', $karyawan) }}">edit</a>
 
                                 <a class="btn btn-info btn-sm" href="{{ route('karyawan.show', $karyawan) }}">show</a>
 
@@ -58,4 +59,19 @@
             </tbody>
         </table>
     </div>
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#tabel-data').DataTable({
+                    language: {
+                        url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/id.json'
+                    },
+                    columnDefs: [{
+                        orderable: false,
+                        targets: -1
+                    }]
+                });
+            });
+        </script>
+    @endpush
 </x-app>
